@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"testing"
@@ -244,8 +245,12 @@ func TestWriteFileAtomicAndPrivate(t *testing.T) {
 		t.Fatal(err)
 	}
 	st, err := os.Stat(p)
-	if err != nil || st.Mode().Perm() != 0o600 {
-		t.Fatal(err, st.Mode())
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Windows has no Unix permission bits, so only check the mode elsewhere.
+	if runtime.GOOS != "windows" && st.Mode().Perm() != 0o600 {
+		t.Fatal(st.Mode())
 	}
 	ents, _ := os.ReadDir(dir)
 	if len(ents) != 1 {
