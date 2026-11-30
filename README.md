@@ -2,6 +2,12 @@
 
 **One file that explains a bug.** ReproPack packages reproduction steps, screenshots, logs and diagnostics into a `.repropack` file. Review private details before sharing it with a maintainer. Capture and inspection run locally, with no account or server.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/showcase/report-desktop-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="docs/showcase/report-desktop-light.webp">
+  <img src="docs/showcase/report-desktop-light.webp" width="1280" alt="The ReproPack desktop app showing the checkout report: the crash message, 3 errors and 1 warning over 7.7 seconds, and a timeline of user actions, logs, requests and memory leading up to the crash.">
+</picture>
+
 [Open the sample report](spec/examples/checkout-crash.html) · [View the local showcase](docs/showcase/index.html)
 
 It is four pieces you can adopt separately:
@@ -40,7 +46,15 @@ go build -o bin/repropack ./cmd/repropack
 ./bin/repropack html spec/examples/checkout-crash.repropack -o checkout.html
 ```
 
-Open `checkout.html` in a browser to read the evidence timeline offline. Use local log and screenshot files to start your own report.
+Open `checkout.html` in a browser to read the evidence timeline offline. The page is self-contained, so it also reads on a phone.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/showcase/report-phone-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="docs/showcase/report-phone-light.webp">
+  <img src="docs/showcase/report-phone-light.webp" width="300" alt="The same checkout report as a web page on a phone: the crash message, start time, system, report ID, and counts of errors, warnings, events and attachments.">
+</picture>
+
+Use local log and screenshot files to start your own report.
 
 ```bash
 ./bin/repropack create -o crash.repropack --title "Checkout freezes" --log app.log --attach shot.png --step "Press Pay"

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReproPack social preview</title>
+<!-- Source for social-preview.png: render this page at 1280x640, 1x, in a headless browser. -->
+<style>
+  @font-face {
+    font-family: "Schibsted Grotesk";
+    src: url("../showcase/schibsted-grotesk.woff2") format("woff2");
+    font-weight: 400 900;
+  }
+  :root {
+    --paper: #0B0C0F;
+    --ink: #ECEDEA;
+    --ink-2: #A9B3AF;
+    --seal: #3CCBAA;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    position: relative;
+    background:
+      radial-gradient(ellipse 900px 360px at 50% 600px, #3ccbaa2e, transparent 70%),
+      radial-gradient(ellipse 700px 220px at 50% 0, #3ccbaa12, transparent 75%),
+      linear-gradient(#0d1012, var(--paper) 60%);
+    color: var(--ink);
+    font-family: "Schibsted Grotesk", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .head {
+    position: absolute; top: 52px; left: 0; right: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .mark { display: flex; align-items: center; gap: 12px; }
+  .plate {
+    position: relative; width: 52px; height: 52px; border-radius: 13px; overflow: hidden;
+    box-shadow: 0 0 0 1px #ffffff1c, 0 8px 22px #000a;
+  }
+  .plate img { position: absolute; width: 64px; height: 64px; left: -6px; top: -6px; }
+  .plate::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 0 #ffffff30; }
+  .mark span { font-size: 30px; font-weight: 700; letter-spacing: -0.015em; }
+  h1 {
+    font-size: 58px; line-height: 1; font-weight: 720; letter-spacing: -0.035em;
+  }
+  .window {
+    position: absolute; left: 50%; top: 236px;
+    width: 1000px; height: 452px; transform: translateX(-50%);
+    border-radius: 16px 16px 0 0; overflow: hidden;
+    background: #0B0C0F;
+    box-shadow:
+      0 0 0 1px #ffffff14,
+      inset 0 1px 0 #ffffff1f,
+      0 -2px 30px #3ccbaa1a,
+      0 30px 80px #000c;
+  }
+  .window img { display: block; width: 1000px; height: auto; margin-top: -14px; }
+  .window::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    border-radius: inherit; box-shadow: inset 0 1px 0 #ffffff26;
+  }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="mark"><div class="plate"><img src="../../desktop/build/appicon.png" alt=""></div><span>ReproPack</span></div>
+    <h1>One file that explains a bug.</h1>
+  </div>
+  <div class="window"><img src="../showcase/report-desktop-dark.webp" alt=""></div>
+</body>
+</html>

@@ -6,6 +6,7 @@
 - Core module (stdlib only): `format`, `redact`, `sdk`, `otlp`, `ingest`, `viewer`, `cmd/repropack`.
 - Desktop app: `desktop/` (separate Go module, Wails v2.17.1 + Svelte 5). It builds to `desktop/build/bin/ReproPack.app` and has been verified running on macOS 27.
 - The spec is a 1.0 draft (`spec/SPEC.md`) with JSON Schemas in `format/schema/` and valid and invalid examples in `spec/examples/`.
+- The README shows the desktop capture (light or dark to match the reader) and the phone capture from `docs/showcase/`. The social preview is `docs/brand/social-preview.png` (1280x640), rendered from `docs/brand/social-preview.html` with headless Chrome at 1x; re-render it whenever the showcase captures change. GitHub only accepts it through the repository settings page (Settings → General → Social preview), so it has to be uploaded by hand.
 - The local showcase is `docs/showcase/index.html`. Its desktop screenshots show the real Svelte renderer with the bundled checkout report through the development bridge. Its phone screenshots show the standalone HTML report. It needs no server or network.
 
 ## Verify
